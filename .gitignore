@@ -1,6 +1,6 @@
 node_modules/
 build/
-android/
+/android/
 www/audio/
 www/download/
 *.apk

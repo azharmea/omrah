@@ -1,0 +1,7 @@
+node_modules/
+build/
+android/
+www/audio/
+www/download/
+*.apk
+keys/

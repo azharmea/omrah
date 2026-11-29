@@ -1,0 +1,6 @@
+{
+  "appId": "com.ilmchat.omrah",
+  "appName": "হজ ও ওমরা সাথী",
+  "webDir": "build/app",
+  "android": { "adjustMarginsForEdgeToEdge": "auto" }
+}

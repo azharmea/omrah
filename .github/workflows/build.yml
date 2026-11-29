@@ -1,0 +1,94 @@
+# প্রতিবার main-এ কোড পুশ হলে:
+# ১) কুরআনের অডিও নামায়  ২) অ্যান্ড্রয়েড APK বানায়  ৩) omra.ilmchat.com-এ সাইট প্রকাশ করে  ৪) GitHub Release-এ APK রাখে
+name: build-and-deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: অডিও ক্যাশ
+        uses: actions/cache@v4
+        with:
+          path: www/audio
+          key: audio-${{ hashFiles('scripts/audio-dua.txt', 'scripts/audio-surah.txt') }}
+
+      - name: কুরআনের অডিও নামানো (everyayah — মিশারি আলাফাসি)
+        run: |
+          scripts/fetch-audio.sh scripts/audio-dua.txt www/audio
+          scripts/fetch-audio.sh scripts/audio-surah.txt www/audio
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: অ্যাপের ফাইল প্রস্তুত (শুধু দোয়ার অডিও অ্যাপের ভেতরে)
+        run: |
+          npm install --no-audit --no-fund
+          rm -rf build/app && mkdir -p build/app && cp -r www/. build/app/
+          rm -f build/app/_headers
+          cd build/app/audio
+          for f in *.mp3; do grep -qx "${f%.mp3}" ../../../scripts/audio-dua.txt || rm -f "$f"; done
+          echo "অ্যাপে অডিও: $(ls | wc -l) টি"
+
+      - name: অ্যান্ড্রয়েড প্রজেক্ট তৈরি
+        run: |
+          npx cap add android
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          cp -r assets/android/. android/app/src/main/res/
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+          npx cap sync android
+
+      - name: APK বানানো ও সাইন
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          if [ -n "$KS_B64" ]; then
+            # গোপন চাবি (GitHub Secret) থাকলে স্থায়ী সাইন — আপডেট সরাসরি ইনস্টল হবে
+            cd android && ./gradlew --no-daemon assembleRelease && cd ..
+            echo "$KS_B64" | base64 -d > release.jks
+            $BT/zipalign -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+            $BT/apksigner sign --ks release.jks --ks-key-alias sathi --ks-pass env:KS_PASS --key-pass env:KS_PASS --out hajj-omra-sathi.apk aligned.apk
+            rm -f release.jks
+          else
+            # চাবি না থাকলে পরীক্ষামূলক (debug) APK
+            cd android && ./gradlew --no-daemon assembleDebug && cd ..
+            cp android/app/build/outputs/apk/debug/app-debug.apk hajj-omra-sathi.apk
+          fi
+          $BT/apksigner verify hajj-omra-sathi.apk
+          mkdir -p www/download && cp hajj-omra-sathi.apk www/download/
+          ls -la hajj-omra-sathi.apk
+
+      - name: omra.ilmchat.com-এ প্রকাশ (Cloudflare Pages)
+        if: env.CF_TOKEN != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy www --project-name=omrah --branch=main --commit-dirty=true
+
+      - name: GitHub Release-এ APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: হজ ও ওমরা সাথী v1.0.${{ github.run_number }}
+          body: "অ্যান্ড্রয়েড অ্যাপ — নিচের hajj-omra-sathi.apk নামিয়ে ইনস্টল করুন।"
+          files: hajj-omra-sathi.apk
+          make_latest: true

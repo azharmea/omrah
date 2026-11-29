@@ -1,0 +1,12 @@
+{
+  "name": "omrah",
+  "version": "1.0.0",
+  "private": true,
+  "description": "হজ ও ওমরা সাথী — বাংলা হজ ও ওমরা গাইড (ওয়েবসাইট + অ্যান্ড্রয়েড অ্যাপ)",
+  "license": "MIT",
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  }
+}

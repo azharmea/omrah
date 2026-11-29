@@ -51,7 +51,7 @@ jobs:
           npx cap add android
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
           cp -r assets/android/. android/app/src/main/res/
-          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.1.${{ github.run_number }}\"/" android/app/build.gradle
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"2.0.${{ github.run_number }}\"/" android/app/build.gradle
           npx cap sync android
 
       - name: APK বানানো ও সাইন
@@ -96,8 +96,8 @@ jobs:
       - name: GitHub Release-এ APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.${{ github.run_number }}
-          name: হজ ও ওমরা সাথী v1.1.${{ github.run_number }}
+          tag_name: v2.0.${{ github.run_number }}
+          name: হজ ও ওমরা সাথী v2.0.${{ github.run_number }}
           body: "অ্যান্ড্রয়েড অ্যাপ — নিচের hajj-omra-sathi.apk নামিয়ে ইনস্টল করুন।"
           files: hajj-omra-sathi.apk
           make_latest: true

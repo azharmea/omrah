@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>হজ ও ওমরা সাথী</title>
-<meta name="description" content="হজ ও ওমরার সম্পূর্ণ বাংলা গাইড — ধাপে ধাপে নির্দেশনা, দোয়া ও কুরআন অডিও, ১৫ দিনের প্ল্যানার, তাওয়াফ-সাঈ কাউন্টার। অফলাইনেও চলে, সম্পূর্ণ বিনামূল্যে।">
+<meta name="description" content="Hajj & Umrah Companion — رفيق الحج والعمرة — হজ ও ওমরার সম্পূর্ণ বাংলা গাইড — ধাপে ধাপে নির্দেশনা, দোয়া ও কুরআন অডিও, ১৫ দিনের প্ল্যানার, তাওয়াফ-সাঈ কাউন্টার। অফলাইনেও চলে, সম্পূর্ণ বিনামূল্যে।">
 <meta name="theme-color" content="#0d1b3a">
 <link rel="canonical" href="https://omra.ilmchat.com/">
 <link rel="manifest" href="manifest.webmanifest">
@@ -19,17 +19,18 @@
 <header class="top">
   <button class="back" id="back" aria-label="পেছনে" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="ttl" id="ttl">হজ ও ওমরা সাথী</div>
+  <button class="lang" id="langBtn" aria-label="Language">EN</button>
   <button class="ib" id="fontBtn" aria-label="লেখার আকার"><span>অ</span><small>±</small></button>
 </header>
 
 <main id="view" tabindex="-1"></main>
 
 <nav class="tabs" id="tabs">
-  <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>হোম</a>
-  <a href="#umrah" data-t="umrah"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="14" rx="1"/><path d="M5 11h14"/></svg>ওমরা</a>
-  <a href="#hajj" data-t="hajj"><svg viewBox="0 0 24 24"><path d="M3 20l6-12 4 7 3-4 5 9z"/></svg>হজ</a>
-  <a href="#duas" data-t="duas"><svg viewBox="0 0 24 24"><path d="M12 21c-4-3-8-6-8-11a4 4 0 018-1 4 4 0 018 1c0 5-4 8-8 11z"/></svg>দোয়া</a>
-  <a href="#more" data-t="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>আরও</a>
+  <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span>হোম</span></a>
+  <a href="#umrah" data-t="umrah"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="14" rx="1"/><path d="M5 11h14"/></svg><span>ওমরা</span></a>
+  <a href="#hajj" data-t="hajj"><svg viewBox="0 0 24 24"><path d="M3 20l6-12 4 7 3-4 5 9z"/></svg><span>হজ</span></a>
+  <a href="#duas" data-t="duas"><svg viewBox="0 0 24 24"><path d="M12 21c-4-3-8-6-8-11a4 4 0 018-1 4 4 0 018 1c0 5-4 8-8 11z"/></svg><span>দোয়া</span></a>
+  <a href="#more" data-t="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>আরও</span></a>
 </nav>
 
 <div class="player" id="player" hidden>
@@ -42,8 +43,10 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/vendor/adhan.umd.min.js"></script>
-<script src="js/data/content.js"></script>
-<script src="js/data/planner.js"></script>
+<script src="js/data/base.js"></script>
+<script src="js/i18n/lang-bn.js"></script>
+<script src="js/i18n/lang-en.js"></script>
+<script src="js/i18n/lang-ar.js"></script>
 <script src="js/data/quran.js"></script>
 <script src="js/data/audio-list.js"></script>
 <script src="js/app.js"></script>

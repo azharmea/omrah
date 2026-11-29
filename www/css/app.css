@@ -184,3 +184,17 @@ ul,ol{padding-left:22px;margin:8px 0}li{margin-bottom:8px}li::marker{color:var(-
 .fade{animation:fd .35s ease}@keyframes fd{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}.ring .fg{transition:none}}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* v1.1 */
+.tsb{text-align:center;margin-top:14px}
+.ring.sm{width:min(52vw,210px);margin:12px auto 4px}
+.ring.sm .bg{stroke:var(--line)}.ring.sm .fg{stroke:var(--gold)}.ring.sm .num b{color:var(--navy);font-size:3.4rem}.ring.sm .num span{color:var(--muted)}
+@media(prefers-color-scheme:dark){.ring.sm .num b{color:var(--gold2)}}
+.tsb .tap{height:120px;flex:none;margin:12px auto 0;display:block}
+.tsb .srow{justify-content:center;align-items:center;color:var(--muted)}
+.tsb .srow button{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.phr{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}
+.phr .ar{display:block;text-align:right;font-size:1.45rem;line-height:1.8;color:var(--navy)}
+@media(prefers-color-scheme:dark){.phr .ar{color:#f3e6bf}}
+.phr .pb{display:block;font-weight:600}.phr .pt{display:block;color:var(--green);font-size:.9rem}
+.big-ar{flex:1;display:flex;align-items:center;justify-content:center;font-size:clamp(2.4rem,11vw,4.5rem);line-height:1.6;color:#fff;padding:0 6px}

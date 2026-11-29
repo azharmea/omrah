@@ -7,7 +7,7 @@ const $ = s => document.querySelector(s);
 const view = $("#view");
 const SITE = "https://omra.ilmchat.com/";
 const IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 
 /* ---------- ছোট সহায়ক ---------- */
 const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
@@ -239,8 +239,10 @@ V.home = () => {
     <button class="tile" data-counter="sai"><i>৭</i><span>সাঈ কাউন্টার<small>সাফা–মারওয়া</small></span></button>
     <a class="tile" href="#umrah"><i>✓</i><span>ওমরা ধাপে ধাপে<small>${bn(umDone)} / ৮ সম্পন্ন</small></span></a>
     <a class="tile" href="#hajj"><i>⛰</i><span>হজ গাইড<small>তামাত্তু, দিন ধরে</small></span></a>
+    <a class="tile" href="#tasbih"><i>◌</i><span>তাসবিহ<small>যিকির গুনুন</small></span></a>
+    <a class="tile" href="#khata"><i>✎</i><span>দোয়ার খাতা<small>কার জন্য দোয়া করবেন</small></span></a>
     <a class="tile" href="#quran"><i>۞</i><span>কুরআন অডিও<small>তিলাওয়াত ও অর্থ</small></span></a>
-    <a class="tile" href="#tips"><i>✦</i><span>উপদেশ<small>স্বাস্থ্য, নিরাপত্তা</small></span></a>
+    <a class="tile" href="#phrases"><i>ع</i><span>জরুরি আরবি<small>ট্যাক্সি, হাসপাতাল</small></span></a>
   </div>
   ${!IS_APP?`<a class="btn p big" style="margin-top:14px" href="download/hajj-omra-sathi.apk">অ্যান্ড্রয়েড অ্যাপ নামান (অফলাইনে চলে)</a>`:""}
   <div class="review"><span>⚠</span><span>এই অ্যাপের বিষয়বস্তু আলেমের চূড়ান্ত যাচাইয়ের অপেক্ষায়। কোনো মাসআলায় সন্দেহ হলে আপনার কাফেলার আলেমকে জিজ্ঞেস করুন।</span></div>
@@ -372,7 +374,7 @@ V.emergency = () => {
    <div class="note"><b>নিজের তথ্য</b>হোটেলের কার্ড, এজেন্সি/মুয়াল্লিমের নম্বর এবং দূতাবাসের নম্বর আলাদা কাগজে লিখে পকেটে রাখুন। মোবাইলের চার্জ শেষ হলেও যেন কাজে আসে।</div></div>`;
 };
 V.more = () => {
-  const L = [["planner","১৫ দিনের প্ল্যানার","প্রতি ওয়াক্তের আমল","☾"],["quran","কুরআন অডিও","তিলাওয়াত ও অর্থ","۞"],["hadith","ফজিলতের হাদিস","সূত্রসহ","❝"],["tips","উপদেশ ও পরামর্শ","স্বাস্থ্য, নিরাপত্তা, ভুল","✦"],["checklist","যাত্রার চেকলিস্ট","ব্যাগ গোছানো","☑"],["emergency","জরুরি নম্বর","অ্যাম্বুলেন্স, পুলিশ","✚"],["settings","সেটিংস ও তথ্য","শহর, অডিও, অ্যাপ সম্পর্কে","⚙"]];
+  const L = [["planner","১৫ দিনের প্ল্যানার","প্রতি ওয়াক্তের আমল","☾"],["tasbih","তাসবিহ","যিকির গুনুন","◌"],["khata","দোয়ার খাতা","কার জন্য দোয়া করবেন","✎"],["phrases","জরুরি আরবি বাক্য","দেখিয়ে কথা বলুন","ع"],["quran","কুরআন অডিও","তিলাওয়াত ও অর্থ","۞"],["hadith","ফজিলতের হাদিস","সূত্রসহ","❝"],["tips","উপদেশ ও পরামর্শ","স্বাস্থ্য, নিরাপত্তা, ভুল","✦"],["checklist","যাত্রার চেকলিস্ট","ব্যাগ গোছানো","☑"],["emergency","জরুরি নম্বর","অ্যাম্বুলেন্স, পুলিশ","✚"],["settings","সেটিংস ও তথ্য","শহর, অডিও, অ্যাপ সম্পর্কে","⚙"]];
   view.innerHTML = `<div class="page"><h1>আরও</h1><div class="grid" style="margin-top:14px">
    <button class="tile" data-counter="tawaf"><i>৭</i><span>তাওয়াফ কাউন্টার</span></button><button class="tile" data-counter="sai"><i>৭</i><span>সাঈ কাউন্টার</span></button>
    ${L.map(l=>`<a class="tile" href="#${l[0]}"><i>${l[3]}</i><span>${l[1]}<small>${l[2]}</small></span></a>`).join("")}</div></div>`;
@@ -383,6 +385,7 @@ V.settings = () => {
   view.innerHTML = `<div class="page form"><h1>সেটিংস ও তথ্য</h1>
    <label for="ct">নামাজের সময়ের শহর</label><select id="ct">${Object.entries(CITIES).map(([k,c])=>`<option value="${k}" ${k===ck?"selected":""}>${c.n}</option>`).join("")}</select>
    <small style="color:var(--muted)">প্ল্যানার চালু থাকলে সফরের দিনগুলোতে মক্কা/মদিনা নিজে থেকে বেছে নেওয়া হয়।</small>
+   ${IS_APP?`<label>নামাজের আগে মনে করিয়ে দেওয়া</label><select id="nt"><option value="-1">বন্ধ</option>${[0,10,15,20,30].map(m=>`<option value="${m}" ${store.get("notif",-1)===m?"selected":""}>${m?"আজানের "+bn(m)+" মিনিট আগে":"আজানের সময়"}</option>`).join("")}</select><small style="color:var(--muted)">প্ল্যানার চালু থাকলে সফরের দিনগুলোতে মক্কা/মদিনার সময় ধরে মনে করাবে।</small>`:""}
    <label>লেখার আকার</label><div class="seg"><button id="fsm">ছোট করুন −</button><button id="fsp">বড় করুন +</button></div>
    <label>অফলাইন অডিও</label><button class="btn big" id="dlall">${ICON.dl} সব সূরার অডিও নামান (প্রায় ৩০ MB)</button>
    <small style="color:var(--muted)">দোয়ার অডিও অ্যাপে আগে থেকেই আছে। হজ/ওমরায় যাওয়ার আগে বাসার ওয়াইফাইতে নামিয়ে রাখুন।</small>
@@ -392,7 +395,8 @@ V.settings = () => {
     <p style="margin:6px 0;font-size:.88rem;color:var(--muted)">কুরআনের পাঠ: উসমানি লিপি (quranenc.com)। বাংলা অর্থ: মুহিউদ্দীন খান। তিলাওয়াত: মিশারি রাশিদ আলাফাসি (everyayah.com)। নামাজের সময়: adhan.js। উৎস-কোড: github.com/azharmea/omrah</p>
     <p style="margin:6px 0;font-size:.88rem">প্রস্তুতকারক: AZ Group · ভুল পেলে জানান: azhar@ilmchat.com</p></div>
    <button class="btn big" id="rst" style="color:var(--red)">সব অগ্রগতি মুছে ফেলুন</button></div>`;
-  $("#ct").onchange = e => { store.set("city", e.target.value); toast("শহর বদলানো হয়েছে") };
+  $("#ct").onchange = e => { store.set("city", e.target.value); toast("শহর বদলানো হয়েছে"); scheduleNotifs() };
+  const nt = $("#nt"); if(nt) nt.onchange = async e => { const v=+e.target.value; if(v>=0){ const ok = await notifPermission(); if(!ok){ toast("নোটিফিকেশনের অনুমতি দেওয়া হয়নি"); e.target.value="-1"; return } } store.set("notif",v); await scheduleNotifs(); toast(v<0?"মনে করানো বন্ধ":"আলহামদুলিল্লাহ — চালু হয়েছে") };
   $("#fsm").onclick = () => { fsi=Math.max(0,fsi-1); store.set("fs",fsi); applyFs() };
   $("#fsp").onclick = () => { fsi=Math.min(sizes.length-1,fsi+1); store.set("fs",fsi); applyFs() };
   $("#dlall").onclick = () => { const l=[aUrl(1,1)]; Q.surahs.forEach(s=>{ for(let a=1;a<=s.n;a++) l.push(aUrl(s.id,a)) }); download([...new Set(l)], "সূরার অডিও") };
@@ -400,8 +404,87 @@ V.settings = () => {
   $("#rst").onclick = () => { const b=$("#rst"); if(b.dataset.c){ ["done","hdone","pchk","bag","cnt-tawaf","cnt-sai","plan"].forEach(k=>{ try{localStorage.removeItem("sathi-"+k)}catch(e){} }); selDay=null; toast("মুছে ফেলা হয়েছে"); route() } else { b.dataset.c=1; b.textContent="নিশ্চিত? আবার চাপুন" } };
 };
 
+
+/* ---------- তাসবিহ ---------- */
+let tsi = store.get("ts-i",0);
+V.tasbih = () => {
+  const T = C.tasbih, t = T[tsi] || T[0];
+  let n = store.get("ts-n",0), total = store.get("ts-total",0);
+  view.innerHTML = `<div class="page"><h1>তাসবিহ</h1>
+   <div class="chips">${T.map((x,i)=>`<button class="${i===tsi?"on":""}" data-i="${i}">${esc(x.t)}</button>`).join("")}</div>
+   <div class="tsb"><div class="ar" style="font-size:2rem;line-height:1.9">${esc(t.ar)}</div><div style="color:var(--muted)">${esc(t.t)}</div>
+    <div class="ring sm"><svg viewBox="0 0 260 260"><circle class="bg" cx="130" cy="130" r="120"/><circle class="fg" cx="130" cy="130" r="120"/></svg><div class="num"><b id="tn">০</b><span>/ ${bn(t.n)}</span></div></div>
+    <button class="tap" id="tt">চাপুন +১</button>
+    <div class="srow"><button id="tr">শূন্য থেকে</button><span id="tot"></span></div>
+    ${t.note?`<p class="note" style="text-align:left">${esc(t.note)}</p>`:""}</div></div>`;
+  const L=2*Math.PI*120, fg=view.querySelector(".fg"); fg.style.strokeDasharray=L;
+  const paint=()=>{ fg.style.strokeDashoffset=L*(1-Math.min(n,t.n)/t.n); $("#tn").textContent=bn(n); $("#tot").textContent="মোট: "+bn(total); store.set("ts-n",n); store.set("ts-total",total) };
+  $("#tt").onclick=()=>{ n++; total++; if(n===t.n){ try{navigator.vibrate&&navigator.vibrate([60,80,60])}catch(e){} toast("আলহামদুলিল্লাহ — "+bn(t.n)+" বার পূর্ণ") } else { try{navigator.vibrate&&navigator.vibrate(20)}catch(e){} } paint() };
+  $("#tr").onclick=()=>{ n=0; paint() };
+  view.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{ tsi=+b.dataset.i; store.set("ts-i",tsi); store.set("ts-n",0); route() });
+  paint();
+};
+
+/* ---------- দোয়ার খাতা ---------- */
+V.khata = () => {
+  const list = store.get("khata",[]), done = list.filter(x=>x.d).length;
+  view.innerHTML = `<div class="page form"><h1>দোয়ার খাতা</h1>
+   <p style="color:var(--muted)">কে কী দোয়া চেয়েছেন লিখে রাখুন। কাবার সামনে, আরাফায় বা তাহাজ্জুদে একে একে দোয়া করে টিক দিন।</p>
+   <label for="kn">কার জন্য</label><input id="kn" placeholder="যেমন: আম্মা, রহিম ভাই">
+   <label for="kr">কী দোয়া (ঐচ্ছিক)</label><input id="kr" placeholder="যেমন: সুস্থতা, চাকরি, হিদায়াত">
+   <button class="btn p big" id="ka" style="margin-top:12px">খাতায় যোগ করুন</button>
+   ${list.length?`<div class="card" style="margin-top:18px"><b>দোয়া করা হয়েছে: ${bn(done)} / ${bn(list.length)}</b><div class="prog"><i style="width:${done/list.length*100}%"></i></div></div>`:`<button class="btn big" id="ks" style="margin-top:12px">সাধারণ তালিকা দিয়ে শুরু করুন</button>`}
+   <div id="kl">${list.map((x,i)=>`<div style="display:flex;gap:6px;align-items:stretch"><button class="chk ${x.d?"on":""}" data-i="${i}"><span class="bx"></span><span><b>${esc(x.n)}</b>${x.r?` — ${esc(x.r)}`:""}</span></button><button class="btn" data-del="${i}" aria-label="মুছুন" style="min-height:48px;padding:0 12px">✕</button></div>`).join("")}</div>
+   ${list.length?`<div class="seg" style="margin-top:12px"><button id="kc">সব কপি</button><button id="kz">টিক মুছুন</button></div>`:""}</div>`;
+  const save = l => { store.set("khata",l); route() };
+  $("#ka").onclick = () => { const n=$("#kn").value.trim(); if(!n){ toast("নাম লিখুন"); return } save([...list,{n, r:$("#kr").value.trim(), d:false}]) };
+  const ks=$("#ks"); if(ks) ks.onclick = () => save(C.khataStart.map(n=>({n, r:"", d:false})));
+  view.querySelectorAll(".chk").forEach(b=>b.onclick=()=>{ const l=store.get("khata",[]); l[b.dataset.i].d=!l[b.dataset.i].d; save(l) });
+  view.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ const l=store.get("khata",[]); l.splice(+b.dataset.del,1); save(l) });
+  const kc=$("#kc"); if(kc) kc.onclick = async () => { try{ await navigator.clipboard.writeText("আমার দোয়ার তালিকা:\n"+list.map((x,i)=>bn(i+1)+". "+x.n+(x.r?" — "+x.r:"")).join("\n")); toast("কপি হয়েছে") }catch(e){ toast("কপি করা যায়নি") } };
+  const kz=$("#kz"); if(kz) kz.onclick = () => save(list.map(x=>({...x,d:false})));
+};
+
+/* ---------- জরুরি আরবি বাক্য ---------- */
+V.phrases = () => {
+  view.innerHTML = `<div class="page"><h1>জরুরি আরবি বাক্য</h1>
+   <p style="color:var(--muted)">যেকোনো বাক্যে চাপ দিলে বড় করে দেখাবে — ট্যাক্সিচালক, দোকানদার বা নিরাপত্তাকর্মীকে ফোনটি দেখান।</p>
+   ${C.phrases.map((g,gi)=>`<div class="slot"><h3>${esc(g.g)}</h3>${g.items.map((p,pi)=>`<button class="phr" data-g="${gi}" data-p="${pi}"><span class="ar">${esc(p[1])}</span><span class="pb">${esc(p[0])}</span><span class="pt">${esc(p[2])}</span></button>`).join("")}</div>`).join("")}</div>`;
+  view.querySelectorAll(".phr").forEach(b=>b.onclick=()=>{
+    const p = C.phrases[+b.dataset.g].items[+b.dataset.p], el=$("#counter");
+    el.innerHTML = `<button class="x" aria-label="বন্ধ"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="big-ar ar">${esc(p[1])}</div><p class="hint" style="font-size:1.1rem">${esc(p[0])}</p><p class="hint">${esc(p[2])}</p>`;
+    el.querySelector(".x").onclick=()=>{ el.hidden=true }; el.hidden=false;
+  });
+};
+
+/* ---------- নামাজের নোটিফিকেশন (শুধু অ্যাপে) ---------- */
+const LN = () => IS_APP && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+async function notifPermission(){ const ln=LN(); if(!ln) return false; try{ let p=await ln.checkPermissions(); if(p.display!=="granted") p=await ln.requestPermissions(); return p.display==="granted" }catch(e){ return false } }
+function cityOn(date){
+  const cfg = store.get("plan",null);
+  if(cfg){ const i=Math.floor((date - new Date(cfg.start+"T00:00:00"))/864e5); if(i>=0&&i<15) return planDays(cfg)[i].city }
+  return store.get("city","makkah");
+}
+async function scheduleNotifs(){
+  const ln=LN(); if(!ln) return;
+  try{
+    const pend = await ln.getPending(); if(pend.notifications.length) await ln.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
+    const mins = store.get("notif",-1); if(mins<0) return;
+    const now = new Date(), list=[];
+    for(let d=0; d<7; d++){
+      const day = new Date(now.getTime()+d*864e5), ck=cityOn(day), pt=prayerTimes(day,ck);
+      ["fajr","dhuhr","asr","maghrib","isha"].forEach((k,j)=>{
+        const at = new Date(pt[k].getTime()-mins*6e4); if(at<=now) return;
+        const name = (k==="dhuhr" && day.getDay()===5) ? "জুমা" : PN[k];
+        list.push({id:1000+d*10+j, title: name+(mins?" — "+bn(mins)+" মিনিট পর":" — এখন"), body: mins?"মসজিদের দিকে রওনা দিন। আজান: "+fmtT(pt[k],CITIES[ck].tz):"আজানের সময় হয়েছে · "+CITIES[ck].n, schedule:{at, allowWhileIdle:true}, smallIcon:"ic_stat_sathi"});
+      });
+    }
+    if(list.length) await ln.schedule({notifications:list});
+  }catch(e){}
+}
+
 /* ---------- রাউটার ---------- */
-const TITLES = {home:"হজ ও ওমরা সাথী", umrah:"ওমরা", hajj:"হজ", duas:"দোয়া", quran:"কুরআন অডিও", hadith:"ফজিলতের হাদিস", planner:"প্ল্যানার", tips:"উপদেশ", checklist:"চেকলিস্ট", emergency:"জরুরি নম্বর", more:"আরও", settings:"সেটিংস"};
+const TITLES = {tasbih:"তাসবিহ", khata:"দোয়ার খাতা", phrases:"জরুরি আরবি", home:"হজ ও ওমরা সাথী", umrah:"ওমরা", hajj:"হজ", duas:"দোয়া", quran:"কুরআন অডিও", hadith:"ফজিলতের হাদিস", planner:"প্ল্যানার", tips:"উপদেশ", checklist:"চেকলিস্ট", emergency:"জরুরি নম্বর", more:"আরও", settings:"সেটিংস"};
 const TAB_OF = {umrah:"umrah", hajj:"hajj", duas:"duas", home:"home"};
 function route(){
   clearInterval(timer);
@@ -425,6 +508,7 @@ $("#back").onclick = () => history.length>1 ? history.back() : (location.hash="h
 addEventListener("hashchange", route);
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); window._bip = e });
 route();
+scheduleNotifs();
 
 /* ---------- অফলাইন (শুধু ওয়েবসাইটে; অ্যাপে সব ফাইল ভেতরেই আছে) ---------- */
 if("serviceWorker" in navigator && !IS_APP && location.protocol==="https:"){

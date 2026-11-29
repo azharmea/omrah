@@ -1,6 +1,6 @@
 /* অফলাইন ব্যবস্থা: অ্যাপের সব ফাইল প্রথমবারেই ফোনে জমা হয়।
    নতুন সংস্করণ দিলে VERSION বদলান — পুরনো জমা ফাইল মুছে নতুনগুলো আসবে। */
-const VERSION = "sathi-v1.0.0";
+const VERSION = "sathi-v1.1.0";
 const CORE = ["./","index.html","css/app.css","js/app.js","js/data/content.js","js/data/planner.js","js/data/quran.js","js/data/audio-list.js","js/vendor/adhan.umd.min.js","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png",
  "fonts/hind-siliguri-bengali-400-normal.woff2","fonts/hind-siliguri-bengali-600-normal.woff2","fonts/hind-siliguri-bengali-700-normal.woff2","fonts/hind-siliguri-latin-400-normal.woff2","fonts/hind-siliguri-latin-700-normal.woff2",
  "fonts/noto-serif-bengali-bengali-700-normal.woff2","fonts/noto-serif-bengali-bengali-800-normal.woff2","fonts/amiri-arabic-400-normal.woff2","fonts/amiri-arabic-700-normal.woff2","fonts/amiri-quran-arabic-400-normal.woff2"];

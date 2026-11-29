@@ -51,24 +51,33 @@ jobs:
           npx cap add android
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
           cp -r assets/android/. android/app/src/main/res/
-          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.1.${{ github.run_number }}\"/" android/app/build.gradle
           npx cap sync android
 
       - name: APK বানানো ও সাইন
         env:
-          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          if [ -n "$KS_B64" ]; then
-            # গোপন চাবি (GitHub Secret) থাকলে স্থায়ী সাইন — আপডেট সরাসরি ইনস্টল হবে
+          if [ -n "$KS_PASS" ]; then
+            # স্থায়ী চাবি: প্রথমবার GitHub নিজেই বানায়, আপনার পাসওয়ার্ডে তালাবদ্ধ করে রিপোতে রাখে।
+            # চাবি বা পাসওয়ার্ড কখনো কোথাও খোলা অবস্থায় থাকে না।
+            if [ -f keys/release.jks.enc ]; then
+              openssl enc -d -aes-256-cbc -pbkdf2 -iter 300000 -in keys/release.jks.enc -out release.jks -pass env:KS_PASS
+            else
+              keytool -genkeypair -keystore release.jks -alias sathi -keyalg RSA -keysize 4096 -validity 36500 \
+                -storepass:env KS_PASS -keypass:env KS_PASS -dname "CN=Hajj Omra Sathi, O=AZ Group, C=SA"
+              mkdir -p keys
+              openssl enc -aes-256-cbc -pbkdf2 -iter 300000 -salt -in release.jks -out keys/release.jks.enc -pass env:KS_PASS
+              git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add keys/release.jks.enc && git commit -m "স্থায়ী সাইন চাবি (এনক্রিপ্টেড) [skip ci]" && git push
+            fi
             cd android && ./gradlew --no-daemon assembleRelease && cd ..
-            echo "$KS_B64" | base64 -d > release.jks
             $BT/zipalign -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
             $BT/apksigner sign --ks release.jks --ks-key-alias sathi --ks-pass env:KS_PASS --key-pass env:KS_PASS --out hajj-omra-sathi.apk aligned.apk
-            rm -f release.jks
+            rm -f release.jks aligned.apk
           else
-            # চাবি না থাকলে পরীক্ষামূলক (debug) APK
+            # পাসওয়ার্ড না থাকলে পরীক্ষামূলক (debug) APK
             cd android && ./gradlew --no-daemon assembleDebug && cd ..
             cp android/app/build/outputs/apk/debug/app-debug.apk hajj-omra-sathi.apk
           fi
@@ -87,8 +96,8 @@ jobs:
       - name: GitHub Release-এ APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: হজ ও ওমরা সাথী v1.0.${{ github.run_number }}
+          tag_name: v1.1.${{ github.run_number }}
+          name: হজ ও ওমরা সাথী v1.1.${{ github.run_number }}
           body: "অ্যান্ড্রয়েড অ্যাপ — নিচের hajj-omra-sathi.apk নামিয়ে ইনস্টল করুন।"
           files: hajj-omra-sathi.apk
           make_latest: true

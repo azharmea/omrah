@@ -4,4 +4,4 @@ build/
 www/audio/
 www/download/
 *.apk
-keys/
+keys/*.jks

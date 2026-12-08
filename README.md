@@ -3,7 +3,7 @@
 হজ ও ওমরার সম্পূর্ণ বাংলা গাইড। এতে আছে ধাপে ধাপে নির্দেশনা, দোয়া ও কুরআন অডিও, ১৫ দিনের প্ল্যানার এবং তাওয়াফ-সাঈ কাউন্টার। অ্যাপটি অফলাইনেও চলে।
 সম্পূর্ণ বিনামূল্যে, কোনো বিজ্ঞাপন বা লগইন নেই। উম্মাহর জন্য সদকায়ে জারিয়া।
 
-- ওয়েবসাইট: https://omra.ilmchat.com (hajj.ilmchat.com দিয়ে ঢুকলে সরাসরি হজ অংশ খোলে)
+- ওয়েবসাইট: https://omrah.darulilmonline.com (hajj.darulilmonline.com দিয়ে ঢুকলে সরাসরি হজ অংশ খোলে)
 - অ্যান্ড্রয়েড অ্যাপ: https://github.com/azharmea/omrah/releases/latest/download/hajj-omra-sathi.apk
 
 > মাসআলা দলিলভিত্তিক — সৌদি আলেমদের (শাইখ ইবনে বায, শাইখ ইবনে উসাইমিন, স্থায়ী ফতোয়া বোর্ড) ফতোয়া অনুযায়ী; হানাফি মত বন্ধনীতে।
@@ -41,7 +41,7 @@
 ## প্রকাশের জন্য দরকারি GitHub Secrets
 | নাম | কাজ |
 |---|---|
-| `CLOUDFLARE_API_TOKEN` | omra.ilmchat.com-এ সাইট প্রকাশ |
+| `CLOUDFLARE_API_TOKEN` | omrah.darulilmonline.com-এ সাইট প্রকাশ |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare অ্যাকাউন্ট আইডি |
 | `ANDROID_KEYSTORE_PASS` | APK-এর স্থায়ী সাইন চাবির পাসওয়ার্ড। প্রথম বিল্ডে চাবি নিজে তৈরি হয়ে এনক্রিপ্ট অবস্থায় `keys/release.jks.enc`-এ থাকে। **এই পাসওয়ার্ড হারালে চাবিও হারাবে।** |
 

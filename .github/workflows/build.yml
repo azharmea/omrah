@@ -1,5 +1,5 @@
 # প্রতিবার main-এ কোড পুশ হলে:
-# ১) কুরআনের অডিও নামায়  ২) অ্যান্ড্রয়েড APK বানায়  ৩) omra.ilmchat.com-এ সাইট প্রকাশ করে  ৪) GitHub Release-এ APK রাখে
+# ১) কুরআনের অডিও নামায়  ২) অ্যান্ড্রয়েড APK বানায়  ৩) omrah.darulilmonline.com-এ সাইট প্রকাশ করে  ৪) GitHub Release-এ APK রাখে
 name: build-and-deploy
 on:
   push:
@@ -85,7 +85,7 @@ jobs:
           mkdir -p www/download && cp hajj-omra-sathi.apk www/download/
           ls -la hajj-omra-sathi.apk
 
-      - name: omra.ilmchat.com-এ প্রকাশ (Cloudflare Pages)
+      - name: omrah.darulilmonline.com-এ প্রকাশ (Cloudflare Pages)
         if: env.CF_TOKEN != ''
         uses: cloudflare/wrangler-action@v3
         with:

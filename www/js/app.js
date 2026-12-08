@@ -5,7 +5,7 @@
 const B = window.BASE, Q = window.QURAN, LANGS = window.LANGS;
 const $ = s => document.querySelector(s);
 const view = $("#view");
-const SITE = "https://omra.ilmchat.com/";
+const SITE = "https://omrah.darulilmonline.com/";
 const IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 const VERSION = "2.0.0";
 

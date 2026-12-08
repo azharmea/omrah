@@ -85,6 +85,13 @@ jobs:
           mkdir -p www/download && cp hajj-omra-sathi.apk www/download/
           ls -la hajj-omra-sathi.apk
 
+      - name: নতুন অ্যাকাউন্টে প্রজেক্ট না থাকলে বানানো
+        if: env.CF_TOKEN != ''
+        run: npx --yes wrangler@3 pages project create omrah --production-branch=main || true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
       - name: omrah.darulilmonline.com-এ প্রকাশ (Cloudflare Pages)
         if: env.CF_TOKEN != ''
         uses: cloudflare/wrangler-action@v3

@@ -1,5 +1,5 @@
 # প্রতিবার main-এ কোড পুশ হলে:
-# ১) কুরআনের অডিও নামায়  ২) অ্যান্ড্রয়েড APK বানায়  ৩) omrah.darulilmonline.com-এ সাইট প্রকাশ করে  ৪) GitHub Release-এ APK রাখে
+# ১) কুরআনের অডিও নামায়  ২) অ্যান্ড্রয়েড APK বানায়  ৩) omra.ilmchat.com-এ সাইট প্রকাশ করে  ৪) GitHub Release-এ APK রাখে
 name: build-and-deploy
 on:
   push:
@@ -92,7 +92,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      - name: omrah.darulilmonline.com-এ প্রকাশ (Cloudflare Pages)
+      - name: omra.ilmchat.com-এ প্রকাশ (Cloudflare Pages)
         if: env.CF_TOKEN != ''
         uses: cloudflare/wrangler-action@v3
         with:
@@ -108,3 +108,19 @@ jobs:
           body: "অ্যান্ড্রয়েড অ্যাপ — নিচের hajj-omra-sathi.apk নামিয়ে ইনস্টল করুন।"
           files: hajj-omra-sathi.apk
           make_latest: true
+
+      # ilmchat.com-এর ঠিকানা প্রজেক্টে যুক্ত রাখা (আগে থেকে থাকলে কিছু বদলায় না)
+      - name: ilmchat.com ঠিকানা যুক্ত
+        if: always()
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PROJECT: hajj-umrah-darulilm
+          CF_DOMAINS: omra.ilmchat.com hajj.ilmchat.com
+        run: |
+          API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$CF_PROJECT/domains"
+          for d in $CF_DOMAINS; do
+            curl -s -X POST "$API" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data "{\"name\":\"$d\"}" | head -c 300; echo
+          done
+          curl -s "$API" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | python3 -c 'import sys,json;[print("DOMAIN", x["name"], x.get("status"), (x.get("verification_data") or {}).get("status"), (x.get("validation_data") or {}).get("error_message","")) for x in (json.load(sys.stdin).get("result") or [])]'
